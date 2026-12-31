@@ -22,7 +22,6 @@ fun Context?.openUrl(url: String, isExternal: Boolean) {
       .setDownloadButtonEnabled(false)
       .setShowTitle(true)
       .build()
-    customTabsIntent.intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
     customTabsIntent.launchUrl(this, uri)
   }
 }

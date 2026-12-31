@@ -6,6 +6,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import io.filmtime.data.network.adapter.NetworkCallAdapterFactory
 import io.filmtime.data.network.annotation.TmdbApi
+import io.filmtime.data.network.annotation.TraktAuthNetwork
 import io.filmtime.data.network.annotation.TraktHeaderInterceptor
 import io.filmtime.data.network.annotation.TraktNetwork
 import io.filmtime.data.network.annotation.TraktOkHttp
@@ -23,6 +24,11 @@ import retrofit2.CallAdapter
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import javax.inject.Singleton
+
+internal const val TRAKT_API_BASE_URL = "https://api.trakt.tv/"
+
+// Trakt requires OAuth endpoints on auth.trakt.tv from 2027-02-01; regular API calls stay on api.trakt.tv.
+internal const val TRAKT_AUTH_BASE_URL = "https://auth.trakt.tv/"
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -79,7 +85,23 @@ object NetworkModule {
     @TraktOkHttp client: OkHttpClient,
   ): Retrofit {
     return Retrofit.Builder()
-      .baseUrl("https://api.trakt.tv/")
+      .baseUrl(TRAKT_API_BASE_URL)
+      .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+      .addCallAdapterFactory(networkCallAdapterFactory)
+      .client(client)
+      .build()
+  }
+
+  @Provides
+  @Singleton
+  @TraktAuthNetwork
+  fun providesTraktAuthRetrofit(
+    json: Json,
+    networkCallAdapterFactory: CallAdapter.Factory,
+    @TraktOkHttp client: OkHttpClient,
+  ): Retrofit {
+    return Retrofit.Builder()
+      .baseUrl(TRAKT_AUTH_BASE_URL)
       .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
       .addCallAdapterFactory(networkCallAdapterFactory)
       .client(client)
@@ -111,7 +133,7 @@ object NetworkModule {
 
   @Provides
   @Singleton
-  fun providesTraktAuthService(@TraktNetwork retrofit: Retrofit): TraktAuthService {
+  fun providesTraktAuthService(@TraktAuthNetwork retrofit: Retrofit): TraktAuthService {
     return retrofit.create(TraktAuthService::class.java)
   }
 

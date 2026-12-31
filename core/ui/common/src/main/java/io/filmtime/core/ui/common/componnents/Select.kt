@@ -1,6 +1,8 @@
 package io.filmtime.core.ui.common.componnents
 
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExposedDropdownMenu
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.MaterialTheme
@@ -31,7 +33,7 @@ fun <T> Select(
     onExpandedChange = { expanded = !expanded },
   ) {
     SelectTextField(
-      modifier = Modifier.menuAnchor(),
+      modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
       value = itemText(selectedItem),
       onValueChange = {},
       shape = MaterialTheme.shapes.medium,

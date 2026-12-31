@@ -12,7 +12,7 @@ internal fun Project.configureVersionCode(
   configure<AdvancedBuildVersionConfig> {
     nameOptions {
       versionMajor(1)
-      versionMinor(0)
+      versionMinor(1)
       versionPatch(0)
     }
 

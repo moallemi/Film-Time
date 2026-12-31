@@ -31,7 +31,15 @@ _And more!_
 
 ## Architecture 🏛
 
-This app follows the MVVM architectural pattern.
+This app is a multi-module project following **Clean Architecture**, with data flowing from feature modules through domain use cases to data repositories:
+
+- `app/`, `tv/` - Phone and Android TV application modules
+- `feature/` - Jetpack Compose screens and their ViewModels
+- `domain/` - Use cases that orchestrate business logic
+- `data/` - Repositories and data sources (TMDb, Trakt, Room)
+- `core/` - Shared UI, design system, navigation and resources
+
+The presentation layer follows **MVI**: each screen exposes a single immutable UI state, and the UI sends user actions to the ViewModel, which reduces them into a new state.
 
 ## Getting Started 🚀
 
@@ -44,7 +52,7 @@ This app follows the MVVM architectural pattern.
 
 ## Development setup
 
-First off, you require the latest [Android Studio Flamingo](https://developer.android.com/studio/preview) (or newer) to be able to build the app.
+First off, you need a recent version of [Android Studio](https://developer.android.com/studio) that supports Android Gradle Plugin 9.2 to be able to build the app.
 
 ### Code style
 
@@ -82,4 +90,4 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduc
 
 ## License 📝
 
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

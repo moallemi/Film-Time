@@ -43,6 +43,6 @@ fun NavController.navigateToTraktLogin() {
   context.openUrl(TRAKT_LOGIN_URL, isExternal = false)
 }
 
-private const val TRAKT_LOGIN_URL =
-  "https://api.trakt.tv/oauth/authorize?response_type=code&client_id=" +
+internal const val TRAKT_LOGIN_URL =
+  "https://auth.trakt.tv/oauth/authorize?response_type=code&client_id=" +
     "${BuildConfig.TRAKT_CLIENT_ID}&redirect_uri=filmtime://trakt/auth"

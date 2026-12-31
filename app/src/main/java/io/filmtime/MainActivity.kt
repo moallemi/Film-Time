@@ -1,13 +1,10 @@
 package io.filmtime
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.core.util.Consumer
 import androidx.navigation.compose.rememberNavController
 import dagger.hilt.android.AndroidEntryPoint
 import io.filmtime.core.designsystem.theme.FilmTimeTheme
@@ -38,14 +35,6 @@ class MainActivity : ComponentActivity() {
             arguments = entry.arguments,
           )
         }
-      }
-
-      DisposableEffect(Unit) {
-        val listener = Consumer<Intent> {
-          navController.handleDeepLink(it)
-        }
-        addOnNewIntentListener(listener)
-        onDispose { removeOnNewIntentListener(listener) }
       }
 
       FilmTimeTheme {

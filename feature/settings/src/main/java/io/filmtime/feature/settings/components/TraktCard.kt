@@ -43,7 +43,7 @@ internal fun TraktCard(
         .padding(top = 16.dp)
         .padding(horizontal = 64.dp)
         .padding(vertical = 16.dp),
-      painter = painterResource(id = R.drawable.ic_trakt_wide_red),
+      painter = painterResource(id = R.drawable.ic_trakt_wide),
       contentDescription = stringResource(R.string.feature_settings_trakt_logo),
       contentScale = ContentScale.Inside,
     )
